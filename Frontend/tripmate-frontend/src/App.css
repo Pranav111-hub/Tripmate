@@ -1,0 +1,534 @@
+/* =========================================
+   1. GLOBAL VARIABLES & RESET
+   ========================================= */
+:root {
+  --primary-color: #00c6ff;
+  --secondary-color: #0072ff;
+  --accent-color: #fd79a8;
+  --dark-glass: rgba(0, 0, 0, 0.6);
+  --light-glass: rgba(16, 20, 35, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --text-primary: #ffffff;
+  --text-secondary: #e0e0e0;
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  /* Static Premium Background (Deep Blue/Black) */
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Force White Text Globally - Aggressive Reset */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+div,
+li,
+td,
+th,
+label,
+input,
+textarea,
+select,
+button,
+small,
+strong,
+b,
+i {
+  color: var(--text-primary) !important;
+}
+
+a {
+  text-decoration: none;
+  transition: all 0.3s ease;
+  color: var(--primary-color) !important;
+}
+
+a:hover {
+  color: #fff !important;
+  text-decoration: none;
+}
+
+/* =========================================
+   2. GLASSMORPHISM UTILITIES
+   ========================================= */
+.glass-panel,
+.glass-card,
+.card {
+  background-color: var(--light-glass) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  color: var(--text-primary) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-body,
+.card-title,
+.card-text,
+.card-subtitle {
+  color: var(--text-primary) !important;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.glass-navbar {
+  background: rgba(15, 12, 41, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.navbar-brand,
+.nav-link {
+  color: white !important;
+}
+
+.glass-footer {
+  background: rgba(0, 0, 0, 0.9) !important;
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--glass-border);
+  color: #fff !important;
+}
+
+/* =========================================
+   3. COMPONENT OVERRIDES
+   ========================================= */
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
+  border: none;
+  border-radius: 50px;
+  padding: 10px 25px;
+  font-weight: 600;
+  color: white !important;
+  box-shadow: 0 4px 15px rgba(0, 198, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(90deg, #0072ff 0%, #00c6ff 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 198, 255, 0.6);
+}
+
+/* Force text color on all button types */
+.btn,
+.btn-secondary,
+.btn-success,
+.btn-danger,
+.btn-info,
+.btn-warning,
+.btn-light,
+.btn-dark {
+  color: white !important;
+  border-radius: 50px;
+}
+
+.btn-light {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+.btn-outline-light:hover {
+  background-color: white !important;
+  color: #000 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+}
+
+/* Inputs */
+.form-control {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 10px rgba(0, 198, 255, 0.3);
+  color: #fff !important;
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+label.form-label {
+  color: white !important;
+  font-weight: 500;
+}
+
+/* Fix for Browser Autofill White Background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px #1a1a2e inset !important;
+  -webkit-text-fill-color: white !important;
+  transition: background-color 5000s ease-in-out 0s;
+  caret-color: white;
+}
+
+/* Select & Dropdowns */
+.form-select {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+}
+
+.form-select option {
+  background-color: #302b63 !important;
+  color: white !important;
+}
+
+.form-select:focus {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 10px rgba(0, 198, 255, 0.3) !important;
+  color: white !important;
+}
+
+/* Tables */
+.table {
+  color: var(--text-primary) !important;
+  --bs-table-bg: transparent !important;
+  --bs-table-color: var(--text-primary);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.05);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.1);
+}
+
+.table-light {
+  --bs-table-bg: transparent !important;
+  --bs-table-color: white !important;
+  background: transparent !important;
+  color: white !important;
+}
+
+.table td,
+.table th {
+  border-color: var(--glass-border) !important;
+  background: transparent !important;
+  color: white !important;
+}
+
+/* Glass Card Refinements */
+.card-header,
+.card-footer {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: var(--glass-border) !important;
+  color: white !important;
+}
+
+.list-group-item {
+  background-color: transparent !important;
+  border-color: var(--glass-border) !important;
+  color: white !important;
+}
+
+/* Alerts */
+.nav-tabs .nav-link {
+  color: rgba(255, 255, 255, 0.7) !important;
+  border: 1px solid transparent;
+}
+
+.nav-tabs .nav-link.active {
+  color: #fff !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  border-bottom-color: transparent !important;
+}
+
+.nav-tabs {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Alerts */
+.alert {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+  border-left: 5px solid var(--primary-color) !important;
+}
+
+.alert-info {
+  background: rgba(0, 198, 255, 0.15) !important;
+  border-color: rgba(0, 198, 255, 0.3) !important;
+  color: white !important;
+}
+
+.alert-success {
+  background: rgba(40, 167, 69, 0.15) !important;
+  border-color: rgba(40, 167, 69, 0.3) !important;
+  color: white !important;
+}
+
+.alert-danger {
+  background: rgba(220, 53, 69, 0.15) !important;
+  border-color: rgba(220, 53, 69, 0.3) !important;
+  color: white !important;
+}
+
+.alert-warning {
+  background: rgba(255, 193, 7, 0.15) !important;
+  border-color: rgba(255, 193, 7, 0.3) !important;
+  color: white !important;
+}
+
+/* Specific Helpers & Bootstrap Overrides */
+.text-gradient {
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* Specific exception for gradient text */
+  color: transparent !important;
+}
+
+/* CRITICAL: Overriding Bootstrap Text Utilities */
+.text-dark,
+.text-muted,
+.text-secondary,
+.text-black,
+.text-black-50,
+.text-body {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.bg-light,
+.bg-white {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+}
+
+
+.bg-dark {
+  background-color: transparent !important;
+}
+
+/* =========================================
+   4. MODALS & ANIMATIONS
+   ========================================= */
+
+/* Glass Modal */
+.modal-content {
+  background: rgba(16, 20, 35, 0.85) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  color: white !important;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--glass-border) !important;
+}
+
+.modal-title {
+  color: white !important;
+}
+
+/* Close Button Override */
+.btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Pulse Animation */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.33);
+  }
+
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0% {
+    transform: scale(0.8);
+  }
+
+  50% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(0.8);
+  }
+}
+
+.payment-loader {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+}
+
+.payment-loader:before {
+  content: '';
+  position: absolute;
+  display: block;
+  width: 200%;
+  height: 200%;
+  box-sizing: border-box;
+  margin-left: -50%;
+  margin-top: -50%;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  animation: pulse-ring 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  opacity: 0.4;
+}
+
+.payment-loader:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(0, 0, 0, .3);
+  animation: pulse-dot 1.25s cubic-bezier(0.455, 0.03, 0.515, 0.955) -0.4s infinite;
+}
+
+.check-animation {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: block;
+  stroke-width: 2;
+  stroke: #fff;
+  stroke-miterlimit: 10;
+  margin: 0 auto;
+  position: relative;
+  box-shadow: inset 0px 0px 0px #7ac142;
+  animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+}
+
+.check-animation__circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 2;
+  stroke-miterlimit: 10;
+  stroke: #7ac142;
+  fill: none;
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.check-animation__check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes stroke {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scale {
+
+  0%,
+  100% {
+    transform: none;
+  }
+
+  50% {
+    transform: scale3d(1.1, 1.1, 1);
+  }
+}
+
+@keyframes fill {
+  100% {
+    box-shadow: inset 0px 0px 0px 50px #7ac142;
+  }
+}
+
+/* Override for cards with background images */
+.bg-image-clean {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* =========================================
+   5. MOBILE RESPONSIVENESS OVERRIDES
+   ========================================= */
+@media (max-width: 768px) {
+
+  /* Reduce Padding on Glass Cards for Mobile */
+  .glass-card,
+  .p-5,
+  .p-4 {
+    padding: 1.5rem !important;
+  }
+
+  /* Adjust Heading Sizes */
+  h1,
+  .display-4 {
+    font-size: 2.2rem !important;
+  }
+
+  h2,
+  .display-6 {
+    font-size: 1.8rem !important;
+  }
+
+  h3 {
+    font-size: 1.5rem !important;
+  }
+
+  /* Adjust Container Spacing */
+  .container.mt-5.pt-5 {
+    margin-top: 1rem !important;
+    padding-top: 4rem !important;
+    /* Keep enough for fixed navbar */
+  }
+
+  /* Make tables scrollable wrapper enforced */
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
