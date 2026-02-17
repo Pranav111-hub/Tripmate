@@ -1,0 +1,22 @@
+# IDE files
+.metadata/
+.idea/
+.vscode/
+
+# Java / Spring Boot
+target/
+build/
+*.class
+
+# Node
+node_modules/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Env
+.env
